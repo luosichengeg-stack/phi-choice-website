@@ -2,42 +2,298 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Phi Choice</title>
-    <style>
-        body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background: #0f172a;
-            color: white;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            min-height: 100vh;
-            text-align: center;
-        }
-
-        .container {
-            padding: 30px;
-        }
-
-        h1 {
-            font-size: 48px;
-            color: #38bdf8;
-        }
-
-        p {
-            font-size: 20px;
-            color: #cbd5e1;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101b2b">
+<meta name="description" content="Phi-Choice Engineering Contracting - Engineering, CNC machining, mold manufacturing and industrial solutions in Egypt.">
+<title>Phi-Choice | Engineering & Industrial Solutions</title>
+<style>
+:root {
+  --navy:#101b2b;
+  --panel:#192a40;
+  --copper:#c58b58;
+  --white:#fff;
+  --muted:#b9c4d1;
+}
+* {box-sizing:border-box;margin:0;padding:0}
+html {scroll-behavior:smooth}
+body {
+  font-family:Arial,Helvetica,sans-serif;
+  background:var(--navy);
+  color:var(--white);
+  line-height:1.7;
+}
+a {color:inherit;text-decoration:none}
+.container {width:min(1120px,90%);margin:auto}
+header {
+  position:sticky;top:0;z-index:10;
+  background:rgba(16,27,43,.97);
+  border-bottom:1px solid #ffffff18;
+}
+.navbar {
+  min-height:78px;display:flex;
+  align-items:center;justify-content:space-between;
+  gap:20px;flex-wrap:wrap;
+}
+.logo {font-size:28px;font-weight:800;letter-spacing:1px}
+.logo span {color:var(--copper)}
+nav {display:flex;gap:22px;flex-wrap:wrap}
+nav a {font-size:14px;color:var(--muted)}
+nav a:hover {color:var(--copper)}
+.hero {
+  min-height:600px;display:flex;align-items:center;
+  background:linear-gradient(90deg,#0b1421ee,#101b2bcc),
+  url("https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1800&q=85") center/cover;
+}
+.hero-content {max-width:760px;padding:100px 0}
+.eyebrow {
+  color:var(--copper);font-size:13px;
+  font-weight:bold;letter-spacing:3px;
+}
+h1 {font-size:clamp(42px,7vw,70px);line-height:1.12;margin:20px 0}
+h1 span,.section-title span {color:var(--copper)}
+.hero p {font-size:18px;color:#d0d8e2;margin-bottom:30px}
+.button {
+  display:inline-block;background:var(--copper);
+  color:#101b2b;padding:13px 27px;
+  font-weight:bold;border-radius:3px;
+}
+.button:hover {background:#e0ad7d}
+section {padding:85px 0}
+.section-title {font-size:36px;margin-bottom:15px}
+.section-intro {color:var(--muted);max-width:720px;margin-bottom:35px}
+.about-grid {
+  display:grid;grid-template-columns:1.2fr .8fr;
+  gap:45px;align-items:center;
+}
+.about-text p {color:var(--muted);margin:15px 0}
+.about-panel {
+  background:var(--panel);padding:30px;
+  border-left:4px solid var(--copper);
+}
+.about-panel strong {
+  display:block;color:var(--copper);
+  font-size:19px;margin-bottom:7px;
+}
+.about-panel p {color:var(--muted);margin-bottom:20px}
+.services,.clients {background:#0c1625}
+.service-grid {
+  display:grid;grid-template-columns:repeat(3,1fr);gap:20px;
+}
+.service-card {
+  background:var(--panel);padding:28px;
+  border:1px solid #ffffff10;transition:.2s;
+}
+.service-card:hover {transform:translateY(-5px);border-color:var(--copper)}
+.service-number {color:var(--copper);font-weight:bold;letter-spacing:2px}
+.service-card h3 {font-size:20px;margin:13px 0}
+.service-card p {color:var(--muted);font-size:14px}
+.values-grid {display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.value-card {
+  background:var(--panel);padding:30px;
+  border-top:3px solid var(--copper);
+}
+.value-card h3 {font-size:23px;margin-bottom:10px}
+.value-card p {color:var(--muted)}
+.client-list {
+  display:flex;flex-wrap:wrap;
+  justify-content:center;gap:14px;margin-top:30px;
+}
+.client-name {
+  border:1px solid #ffffff25;
+  padding:12px 18px;color:#e2e7ed;font-weight:bold;
+}
+.contact-grid {display:grid;grid-template-columns:1fr 1fr;gap:35px}
+.contact-info p {color:var(--muted);margin:14px 0;overflow-wrap:anywhere}
+.contact-info strong {color:var(--copper)}
+.contact-box {background:var(--panel);padding:30px}
+.contact-box p {color:var(--muted);margin:12px 0 20px}
+footer {background:#080f19;padding:25px 0;text-align:center;color:var(--muted);font-size:13px}
+@media(max-width:800px) {
+  .navbar {justify-content:center;padding:15px 0}
+  nav {justify-content:center}
+  .about-grid,.contact-grid {grid-template-columns:1fr}
+  .service-grid {grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:560px) {
+  section {padding:60px 0}
+  .service-grid,.values-grid {grid-template-columns:1fr}
+  .hero {min-height:520px}
+  .section-title {font-size:30px}
+  nav {gap:12px}
+}
+</style>
 </head>
 <body>
-    <div class="container">
-        <h1>Patrick and Matthew</h1>
-        <p>Welcome to Battikha</p>
-        <p>Our website is coming soon.</p>
+
+<header>
+  <div class="container navbar">
+    <a class="logo" href="#home">PHI<span>-CHOICE</span></a>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#clients">Clients</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="container hero-content">
+    <div class="eyebrow">ENGINEERING • INDUSTRY • INNOVATION</div>
+    <h1>Engineering Today.<br><span>Building Tomorrow.</span></h1>
+    <p>
+      Your trusted partner for engineering solutions,
+      precision manufacturing, industrial contracting
+      and general supply in Egypt.
+    </p>
+    <a class="button" href="#contact">Let's Work Together</a>
+  </div>
+</section>
+
+<section id="about">
+  <div class="container about-grid">
+    <div class="about-text">
+      <div class="eyebrow">WHO WE ARE</div>
+      <h2 class="section-title">About <span>Phi-Choice</span></h2>
+      <p>
+        Phi-Choice for Engineering Contracting is an Egyptian
+        company established in 2018, providing integrated
+        engineering and industrial solutions.
+      </p>
+      <p>
+        We combine technical expertise, local manufacturing
+        capabilities and innovative thinking to support our
+        clients and contribute to the development of Egyptian
+        industry.
+      </p>
     </div>
+    <div class="about-panel">
+      <strong>Our Vision</strong>
+      <p>To lead industrial transformation in Egypt and turn innovative ideas into tangible manufacturing achievements.</p>
+      <strong>Our Mission</strong>
+      <p>To support Egyptian industry through local manufacturing, innovative solutions and reduced dependence on imports.</p>
+    </div>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <div class="container">
+    <div class="eyebrow">WHAT WE DO</div>
+    <h2 class="section-title">Our <span>Services</span></h2>
+    <p class="section-intro">
+      Comprehensive engineering and industrial services
+      designed to meet demanding business requirements.
+    </p>
+    <div class="service-grid">
+      <article class="service-card">
+        <div class="service-number">01 / ENGINEERING</div>
+        <h3>Engineering Solutions & R&D</h3>
+        <p>Reverse engineering, rapid prototyping, 3D printing, 3D scanning, analysis and testing.</p>
+      </article>
+      <article class="service-card">
+        <div class="service-number">02 / TOOLING</div>
+        <h3>Mold Design & Manufacturing</h3>
+        <p>Professional mold design and manufacturing solutions to support industrial production.</p>
+      </article>
+      <article class="service-card">
+        <div class="service-number">03 / MACHINING</div>
+        <h3>Precision CNC Machining</h3>
+        <p>CNC turning, milling, EDM and grinding for accurate and reliable components.</p>
+      </article>
+      <article class="service-card">
+        <div class="service-number">04 / CONTRACTING</div>
+        <h3>Industrial Contracting</h3>
+        <p>Infrastructure works, electrical and mechanical installation and facility maintenance.</p>
+      </article>
+      <article class="service-card">
+        <div class="service-number">05 / SUPPLY</div>
+        <h3>General Supply</h3>
+        <p>Industrial tools, building materials, safety equipment, electrical components and operational supplies.</p>
+      </article>
+      <article class="service-card">
+        <div class="service-number">06 / PARTNERSHIP</div>
+        <h3>Integrated Solutions</h3>
+        <p>Coordinated engineering, manufacturing and supply services tailored to project needs.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="eyebrow">OUR COMMITMENT</div>
+    <h2 class="section-title">Why <span>Phi-Choice</span></h2>
+    <div class="values-grid">
+      <div class="value-card">
+        <h3>Technical Expertise</h3>
+        <p>Engineering knowledge and practical industrial experience.</p>
+      </div>
+      <div class="value-card">
+        <h3>Quality Focus</h3>
+        <p>Commitment to reliable solutions and professional standards.</p>
+      </div>
+      <div class="value-card">
+        <h3>Local Manufacturing</h3>
+        <p>Supporting Egyptian industry and local production capabilities.</p>
+      </div>
+      <div class="value-card">
+        <h3>Integrated Services</h3>
+        <p>Multiple engineering and industrial capabilities under one roof.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="clients" id="clients">
+  <div class="container">
+    <div class="eyebrow">OUR BUSINESS NETWORK</div>
+    <h2 class="section-title">Our <span>Clients & Partners</span></h2>
+    <p class="section-intro" style="margin-left:auto;margin-right:auto">
+      We are proud of our business relationships and the
+      organizations we have worked with.
+    </p>
+    <div class="client-list">
+      <div class="client-name">Hassan Allam Construction</div>
+      <div class="client-name">Elsewedy Electric</div>
+      <div class="client-name">Guardian</div>
+      <div class="client-name">Alico</div>
+      <div class="client-name">Kian</div>
+      <div class="client-name">EAMIC</div>
+      <div class="client-name">Greater Cairo Foundries</div>
+      <div class="client-name">Rosenberg Egypt</div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="container">
+    <div class="eyebrow">GET IN TOUCH</div>
+    <h2 class="section-title">Let's Build <span>Something Great</span></h2>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <p><strong>Address</strong><br>6th of October City, 10th District,<br>Fayrouz Center 2, Office A45, Egypt</p>
+        <p><strong>Email</strong><br><a href="mailto:Faichoice@gmail.com">Faichoice@gmail.com</a></p>
+        <p><strong>Phone</strong><br><a href="tel:+201080197751">+20 10 80197751</a></p>
+        <p><strong>Website</strong><br>phichoice-egy.com</p>
+      </div>
+      <div class="contact-box">
+        <h3>Ready to discuss your project?</h3>
+        <p>Contact our team to discuss your engineering, manufacturing or supply requirements.</p>
+        <a class="button" href="mailto:Faichoice@gmail.com">Send Us an Email</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="container">
+    © 2026 Phi-Choice for Engineering Contracting. All Rights Reserved.
+  </div>
+</footer>
+
 </body>
 </html>
